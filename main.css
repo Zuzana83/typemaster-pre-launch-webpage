@@ -37,7 +37,8 @@ body {
 
 main {
     width: 100%;
-    max-width: 1440px;
+    max-width:clamp(500px, 90vw, 1440px);
+    /* max-width: 1440px; */
     margin-inline: auto;
     overflow: hidden;
 }
@@ -50,6 +51,10 @@ main {
 
 a {
     text-decoration: none;
+}
+
+li {
+    list-style-type: none;
 }
 
 .cta_link {
@@ -149,8 +154,15 @@ a {
     outline-offset: 3px;
 }
 
-.release_link {
+.release_date {
     color: var(--neutral-400);
+    display: inline-block;
+    padding: 1rem;
+    border-radius: var(--radius-8);
+    text-transform: uppercase;
+    font-size: 1rem;
+    line-height: 150%;
+    font-weight: 700;
 }
 
 .grid-2 {
@@ -160,8 +172,9 @@ a {
 }
 
 .img_container-introduction {
-    border-top-left-radius: var(--radius-20);
-    border-bottom-left-radius: var(--radius-20);
+    /* border-top-left-radius: var(--radius-20);
+    border-bottom-left-radius: var(--radius-20); */
+    border-radius: var(--radius-20) 0 0 var(--radius-20);
     background-image: url("./assets/mobile/image-keyboard.jpg");
     background-size: cover;
     background-repeat: no-repeat;
@@ -185,22 +198,26 @@ a {
 }
 
 .img_container-product-left {
-    border-top-right-radius: var(--radius-20);
-    border-bottom-right-radius: var(--radius-20);
+    /* border-top-right-radius: var(--radius-20);
+    border-bottom-right-radius: var(--radius-20); */
+    border-radius: 0 var(--radius-20) var(--radius-20) 0; 
     background-image: url("./assets/mobile/image-phone-and-keyboard.jpg");
     background-size: cover;
     background-repeat: no-repeat;
     /* background-position: bottom right; */
     /* aspect-ratio: 1 / 2; */
     /* width: calc(100% + 5vw); */
-    transform: translateX(-5vw);
+    /* transform: translateX(-15vw); */
+    margin-left: -15vw;
+    width: calc(100% + 10vw);
     position: relative;
     overflow: hidden;
 }
 
 .img_container-product-left::after {
-    border-top-right-radius: var(--radius-20);
-    border-bottom-right-radius: var(--radius-20);
+    /* border-top-right-radius: var(--radius-20);
+    border-bottom-right-radius: var(--radius-20); */
+    border-radius: 0 var(--radius-20) var(--radius-20) 0;
     content: "";
     position: absolute;
     inset: 0 0 0 0;
@@ -265,7 +282,7 @@ a {
 }
 
 /* Media queries */
-@media screen and (min-width: 768px) {
+@media screen and (min-width: 48rem) {
     .grid-2 {
         grid-template-columns: 1.2fr 1fr;
         row-gap: 0;
@@ -287,22 +304,17 @@ a {
     }
 
     .img_container-product-left {
-        border-top-right-radius: var(--radius-20);
-        border-bottom-right-radius: var(--radius-20);
-        border-top-left-radius: var(--radius-20);
-        border-bottom-left-radius: var(--radius-20);
+        border-radius: var(--radius-20);
         background-image: url("./assets/tablet/image-phone-and-keyboard.jpg");
         background-position: center;
         aspect-ratio: initial;
-        transform: translateX(0);
+        /* transform: translateX(0); */
+        margin-left: 0;
+        width: 100%;
     }
 
     .img_container-product-right {
-        /* border-radius: var(--radius-20); */
         background-image: url("./assets/tablet/image-glass-and-keyboard.jpg");
-        /* background-size: cover;
-        background-repeat: no-repeat;
-        background-position: center; */
         aspect-ratio: 3 / 2;
     }
 
@@ -332,7 +344,7 @@ a {
     }
 }
 
-@media screen and (min-width: 1368px) {
+@media screen and (min-width: 85.5rem) {
     .grid-2 {
         grid-template-columns: 1fr 1.25fr;
         column-gap: 8rem;
